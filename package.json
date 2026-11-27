@@ -1,0 +1,55 @@
+{
+  "name": "dsh-haloflux-orbit",
+  "version": "0.2.0",
+  "description": "HALOFLUX ORBIT — a sidebar page that visualizes every session as a node on a halo ring, so you can watch several running tasks at once and jump between them without opening each transcript.",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MOUboy/dsh-haloflux-orbit.git"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check client.js && node --check index.js",
+    "test": "node --test"
+  },
+  "files": [
+    "build.mjs",
+    "client.template.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "index.js",
+    "haloflux/lab.html",
+    "haloflux/audio.mp3",
+    "LICENSE-ACyCar1o",
+    "NOTICE.md"
+  ]
+}

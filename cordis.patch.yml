@@ -1,0 +1,5 @@
+# bundle patch for dsh-haloflux-orbit: inserts its plugin row into the web
+# profile roster. The client half registers the sidebar row + the main panel.
+- insert:
+    - id: ui-haloflux-orbit
+      name: 'dsh-haloflux-orbit'
