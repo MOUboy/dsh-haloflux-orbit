@@ -1,6 +1,6 @@
 {
   "name": "dsh-haloflux-orbit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "HALOFLUX ORBIT — a sidebar page that visualizes every session as a node on a halo ring, so you can watch several running tasks at once and jump between them without opening each transcript.",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
   },
   "dsh": {
     "engines": {
-      "dsh": ">=0.2.2-rc.1"
+      "dsh": ">=0.2.3"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
