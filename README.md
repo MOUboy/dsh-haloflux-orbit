@@ -12,7 +12,7 @@ DeepSeek Harness（DSH）Web 插件。在侧栏打开「光环任务台」，就
 
 ## 安装
 
-需要 DSH `0.2.3` 或更高的兼容版本，使用 Web profile。
+从插件 `v0.2.2` 起，需要 DSH `0.4.0-rc.2` 或更高的兼容版本，并使用 Web profile。仍在使用 DSH `0.2.3` 至 `0.3.x` 正式版的用户可保留插件 [v0.2.1](https://github.com/MOUboy/dsh-haloflux-orbit/releases/tag/v0.2.1)。
 
 1. 从 [GitHub Releases](https://github.com/MOUboy/dsh-haloflux-orbit/releases/latest) 下载 `dsh-haloflux-orbit-*.tgz`。发布页同时提供 `.sha256` 校验文件。
 2. 解包后，把包含 `package.json` 的 `package` 目录放到长期保留的位置。下面以 `C:\DSH\plugins\haloflux-orbit` 为例，请换成你的实际目录。

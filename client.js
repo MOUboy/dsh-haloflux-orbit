@@ -332,7 +332,7 @@ window.__ModuleLoader__.load({
 					};
 				}
 				const list = readStore(faces.sessions && faces.sessions.list);
-				const status = readStore(faces.uiSession && faces.uiSession.sessionStatus);
+				const status = readStore(faces.sessionStatus);
 				const rows = project(list, status, Date.now());
 				rowsById = new Map(rows.map((r) => [r.id, r]));
 
@@ -545,7 +545,7 @@ window.__ModuleLoader__.load({
 		 * Registration
 		 * ------------------------------------------------------------------ */
 
-		const inject = ['slots'];
+		const inject = ['slots', 'sessions', 'uiSession:sessionStatus', 'uiWorkspace'];
 
 		function apply(ctx) {
 			const get = (name) => {
@@ -560,8 +560,8 @@ window.__ModuleLoader__.load({
 				get sessions() {
 					return get('sessions');
 				},
-				get uiSession() {
-					return get('uiSession');
+				get sessionStatus() {
+					return get('uiSession:sessionStatus');
 				},
 				get uiWorkspace() {
 					return get('uiWorkspace');

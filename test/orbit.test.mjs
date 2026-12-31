@@ -80,7 +80,7 @@ test('updates query the fixed public repo and ignore untrusted asset URLs', asyn
   });
 });
 
-test('the driver prioritizes waiting, consumes only new appends and ignores stale session clicks', () => {
+test('the driver reads the injected session status, consumes new appends and ignores stale session clicks', () => {
   let driver;
   let listener;
   let revision = 1;
@@ -95,15 +95,29 @@ test('the driver prioritizes waiting, consumes only new appends and ignores stal
     getSnapshot() { return { revision, change: { kind: this.kind, entries: [event] } }; },
     subscribe(fn) { listener = fn; return () => disposed++; },
   };
-  runInNewContext(bundle.replace('function HalofluxIcon', 'expose(createDriver);\nfunction HalofluxIcon'), {
-    expose: (factory) => { driver = factory(frame, {
-      sessions: { list: { get: () => ({ ids: exists ? ['test'] : [], byId: { test: { running: true } } }) } },
-      uiSession: { sessionStatus: { get: () => new Map([['test', { running: true, pendingInteraction: pending }]]) } },
-      uiWorkspace: { openSession: (id) => opened.push(id) },
+  const services = {
+    sessions: {
+      list: { getSnapshot: () => ({ ids: exists ? ['test'] : [], byId: { test: { running: true } } }) },
       binding: () => ({ eventSource: source }),
-    }); },
-    window: { __ModuleLoader__: { load: ({ factory }) => factory(() => ({})) } },
+    },
+    'uiSession:sessionStatus': { getSnapshot: () => new Map([['test', { running: true, pendingInteraction: pending }]]) },
+    uiWorkspace: { openSession: (id) => opened.push(id) },
+  };
+  let plugin;
+  runInNewContext(bundle.replace('function HalofluxIcon', 'expose(createDriver);\nfunction HalofluxIcon'), {
+    expose: (factory) => { driver = factory; },
+    window: { __ModuleLoader__: { load: ({ factory }) => { plugin = factory(() => ({})); } } },
   });
+  let panel;
+  plugin.apply({
+    get(name) { return plugin.inject.includes(name) ? services[name] : undefined; },
+    slots: {
+      inject: (_name, register) => register(),
+      register(options) { if (options.name === 'main') panel = options; },
+    },
+    effect: () => {},
+  });
+  driver = driver(frame, panel.inject().faces);
   driver.pump();
   const data = frame.contentWindow.__HF_DATA__;
   assert.equal(data.waiting, 1);
